@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gráficas HTML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Inicio">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>Gráficas<br /><strong>HTML</strong></span>
+      </a>
+
+      <nav class="nav" aria-label="Secciones">
+        <button class="nav-item active" data-section="overview" type="button">
+          <span class="nav-index">01</span>
+          <span>Resumen</span>
+        </button>
+        <button class="nav-item" data-section="population" type="button">
+          <span class="nav-index">02</span>
+          <span>Poblaciones</span>
+        </button>
+        <button class="nav-item" data-section="age" type="button">
+          <span class="nav-index">03</span>
+          <span>Edad</span>
+        </button>
+        <button class="nav-item" data-section="status" type="button">
+          <span class="nav-index">04</span>
+          <span>Situación</span>
+        </button>
+      </nav>
+
+      <div class="source">
+        <span class="source-dot"></span>
+        <div>
+          <small>Fuente de datos</small>
+          <strong>Google Sheets</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Panel analítico / 2026</p>
+          <h1 id="pageTitle">Resumen general</h1>
+        </div>
+        <div class="top-actions">
+          <button id="refreshButton" class="icon-button" type="button" aria-label="Actualizar datos" title="Actualizar datos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" /></svg>
+          </button>
+          <div class="live">
+            <span></span>
+            Datos en vivo
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard" id="dashboard">
+        <div class="kpi-grid">
+          <article class="kpi kpi-featured">
+            <div class="kpi-label"><span>01</span> Total registros</div>
+            <div class="kpi-value" id="totalRecords">—</div>
+            <div class="kpi-foot">Personas registradas</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-label"><span>02</span> Edad media</div>
+            <div class="kpi-value" id="averageAge">—</div>
+            <div class="kpi-foot">Años</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-label"><span>03</span> Poblaciones</div>
+            <div class="kpi-value" id="populationCount">—</div>
+            <div class="kpi-foot">Localidades distintas</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-label"><span>04</span> Mayor edad</div>
+            <div class="kpi-value" id="oldestAge">—</div>
+            <div class="kpi-foot">Años registrados</div>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card chart-wide" id="populationSection">
+            <header class="chart-header">
+              <div>
+                <p class="chart-kicker">Distribución territorial</p>
+                <h2>Personas por población</h2>
+              </div>
+              <span class="chart-unit">N.º personas</span>
+            </header>
+            <div class="bar-chart" id="populationChart" aria-label="Gráfico de barras por población"></div>
+          </article>
+
+          <article class="chart-card chart-age" id="ageSection">
+            <header class="chart-header">
+              <div>
+                <p class="chart-kicker">Corte demográfico</p>
+                <h2>Edades</h2>
+              </div>
+              <span class="chart-unit">Rango</span>
+            </header>
+            <div class="donut-wrap">
+              <div class="donut" id="ageDonut">
+                <div class="donut-center">
+                  <strong id="ageCenter">—</strong>
+                  <span>años promedio</span>
+                </div>
+              </div>
+              <div class="legend" id="ageLegend"></div>
+            </div>
+          </article>
+
+          <article class="chart-card chart-status" id="statusSection">
+            <header class="chart-header">
+              <div>
+                <p class="chart-kicker">Actividad</p>
+                <h2>Situación laboral</h2>
+              </div>
+              <span class="chart-unit">Porcentaje</span>
+            </header>
+            <div class="status-list" id="statusChart"></div>
+          </article>
+
+          <article class="chart-card chart-data">
+            <header class="chart-header">
+              <div>
+                <p class="chart-kicker">Detalle</p>
+                <h2>Últimos registros</h2>
+              </div>
+              <span class="chart-unit">Muestra</span>
+            </header>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Código</th><th>Población</th><th>Edad</th><th>Situación</th></tr></thead>
+                <tbody id="recordsTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast">Datos actualizados</div>
+    <script src="app.js"></script>
+  </body>
+</html>
