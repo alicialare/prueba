@@ -156,6 +156,26 @@ function renderDashboard(data) {
   renderAge(data);
   renderStatus(data);
   renderTable(data);
+  animateNumber(document.getElementById("totalRecords"), data.length);
+  animateNumber(document.getElementById("populationCount"), new Set(data.map(item => item.population)).size);
+}
+
+function animateNumber(element, target) {
+  if (!element || !Number.isFinite(target)) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    element.textContent = target;
+    return;
+  }
+  const duration = 850;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = Math.round(target * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 async function loadData(showToast = false) {
