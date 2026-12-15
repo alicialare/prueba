@@ -207,9 +207,16 @@ document.querySelectorAll(".nav-item").forEach(button => {
     document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
     button.classList.add("active");
     const titles = { overview: "Resumen general", population: "Poblaciones", age: "Distribución por edad", status: "Situación laboral" };
+    const view = button.dataset.section;
+    const dashboard = document.getElementById("dashboard");
+    dashboard.dataset.view = view;
+    dashboard.querySelectorAll("[data-view]").forEach(element => {
+      const views = element.dataset.view.split(" ");
+      element.classList.toggle("hidden-view", !views.includes(view));
+    });
     document.getElementById("pageTitle").textContent = titles[button.dataset.section];
     if (button.dataset.section === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
-    else document.getElementById(`${button.dataset.section}Section`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    else window.scrollTo({ top: 112, behavior: "smooth" });
   });
 });
 

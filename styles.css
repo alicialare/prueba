@@ -285,6 +285,70 @@ h1 { margin: 0; font-size: 27px; letter-spacing: -.04em; }
   grid-template-columns: 1.55fr .85fr;
   gap: 18px;
 }
+.hidden-view {
+  display: none !important;
+}
+.dashboard[data-view="population"] .kpi-grid,
+.dashboard[data-view="age"] .kpi-grid,
+.dashboard[data-view="status"] .kpi-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+.dashboard[data-view]:not([data-view="overview"]) .charts-grid {
+  grid-template-columns: 1fr;
+}
+.dashboard[data-view]:not([data-view="overview"]) .chart-card {
+  min-height: 510px;
+}
+.dashboard[data-view]:not([data-view="overview"]) .bar-chart {
+  height: 420px;
+  padding-bottom: 34px;
+}
+.dashboard[data-view]:not([data-view="overview"]) .bar {
+  width: min(110px, 72%);
+}
+.dashboard[data-view="age"] .chart-age,
+.dashboard[data-view="status"] .chart-status,
+.dashboard[data-view="population"] .chart-wide {
+  display: block;
+}
+.dashboard[data-view="age"] .donut-wrap {
+  height: 420px;
+  gap: 70px;
+}
+.dashboard[data-view="age"] .donut {
+  width: 260px;
+  height: 260px;
+}
+.dashboard[data-view="age"] .donut::before {
+  width: 180px;
+  height: 180px;
+}
+.dashboard[data-view="age"] .legend {
+  min-width: 180px;
+  gap: 20px;
+}
+.dashboard[data-view="age"] .legend-item {
+  font-size: 12px;
+  grid-template-columns: 10px 1fr auto;
+}
+.dashboard[data-view="age"] .legend-item strong {
+  font-size: 12px;
+}
+.dashboard[data-view="status"] .status-list {
+  padding: 55px 60px 0;
+}
+.dashboard[data-view="status"] .status-row {
+  grid-template-columns: 130px 1fr 55px;
+  height: 70px;
+  font-size: 11px;
+}
+.dashboard[data-view="status"] .status-value {
+  font-size: 12px;
+}
+.dashboard[data-view="population"] .bar-label {
+  font-size: 11px;
+  width: 150px;
+}
 .chart-card {
   min-height: 330px;
   background: var(--paper);

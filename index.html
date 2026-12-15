@@ -62,24 +62,24 @@
         </div>
       </header>
 
-      <section class="dashboard" id="dashboard">
+      <section class="dashboard" id="dashboard" data-view="overview">
         <div class="kpi-grid">
-          <article class="kpi kpi-featured">
+          <article class="kpi kpi-featured" data-view="overview population status age">
             <div class="kpi-label"><span>01</span> Total registros</div>
             <div class="kpi-value" id="totalRecords">—</div>
             <div class="kpi-foot">Personas registradas</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-view="overview age">
             <div class="kpi-label"><span>02</span> Edad media</div>
             <div class="kpi-value" id="averageAge">—</div>
             <div class="kpi-foot">Años</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-view="overview population">
             <div class="kpi-label"><span>03</span> Poblaciones</div>
             <div class="kpi-value" id="populationCount">—</div>
             <div class="kpi-foot">Localidades distintas</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-view="overview age">
             <div class="kpi-label"><span>04</span> Mayor edad</div>
             <div class="kpi-value" id="oldestAge">—</div>
             <div class="kpi-foot">Años registrados</div>
@@ -87,7 +87,7 @@
         </div>
 
         <div class="charts-grid">
-          <article class="chart-card chart-wide" id="populationSection">
+          <article class="chart-card chart-wide" id="populationSection" data-view="overview population">
             <header class="chart-header">
               <div>
                 <p class="chart-kicker">Distribución territorial</p>
@@ -98,7 +98,7 @@
             <div class="bar-chart" id="populationChart" aria-label="Gráfico de barras por población"></div>
           </article>
 
-          <article class="chart-card chart-age" id="ageSection">
+          <article class="chart-card chart-age" id="ageSection" data-view="overview age">
             <header class="chart-header">
               <div>
                 <p class="chart-kicker">Corte demográfico</p>
@@ -117,7 +117,7 @@
             </div>
           </article>
 
-          <article class="chart-card chart-status" id="statusSection">
+          <article class="chart-card chart-status" id="statusSection" data-view="overview status">
             <header class="chart-header">
               <div>
                 <p class="chart-kicker">Actividad</p>
@@ -128,7 +128,7 @@
             <div class="status-list" id="statusChart"></div>
           </article>
 
-          <article class="chart-card chart-data">
+          <article class="chart-card chart-data" data-view="overview">
             <header class="chart-header">
               <div>
                 <p class="chart-kicker">Detalle</p>
