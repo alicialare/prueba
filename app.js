@@ -204,16 +204,33 @@ async function loadData(showToast = false) {
 
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+    const navItems = [...document.querySelectorAll(".nav-item")];
+    const currentIndex = navItems.findIndex(item => item.classList.contains("active"));
+    const nextIndex = navItems.indexOf(button);
+    const direction = nextIndex >= currentIndex ? "right" : "left";
+    const enteringDirection = direction === "right" ? "view-enter-right" : "view-enter-left";
+
+    navItems.forEach(item => item.classList.remove("active"));
     button.classList.add("active");
     const titles = { overview: "Resumen general", population: "Poblaciones", age: "Distribución por edad", status: "Situación laboral" };
     const view = button.dataset.section;
     const dashboard = document.getElementById("dashboard");
-    dashboard.dataset.view = view;
-    dashboard.querySelectorAll("[data-view]").forEach(element => {
-      const views = element.dataset.view.split(" ");
-      element.classList.toggle("hidden-view", !views.includes(view));
-    });
+    dashboard.style.setProperty("--slide-direction", direction === "right" ? "42px" : "-42px");
+    dashboard.classList.remove("view-enter-left", "view-enter-right");
+    dashboard.classList.add("view-switching");
+
+    window.setTimeout(() => {
+      dashboard.dataset.view = view;
+      dashboard.querySelectorAll("[data-view]").forEach(element => {
+        const views = element.dataset.view.split(" ");
+        element.classList.toggle("hidden-view", !views.includes(view));
+      });
+      dashboard.classList.remove("view-switching");
+      void dashboard.offsetWidth;
+      dashboard.classList.add(enteringDirection);
+      window.setTimeout(() => dashboard.classList.remove(enteringDirection), 460);
+    }, 180);
+
     document.getElementById("pageTitle").textContent = titles[button.dataset.section];
     if (button.dataset.section === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
     else window.scrollTo({ top: 112, behavior: "smooth" });

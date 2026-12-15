@@ -288,6 +288,66 @@ h1 { margin: 0; font-size: 27px; letter-spacing: -.04em; }
 .hidden-view {
   display: none !important;
 }
+
+.dashboard.view-switching > .kpi-grid,
+.dashboard.view-switching > .charts-grid {
+  opacity: 0;
+  transform: translateX(var(--slide-direction, 42px));
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.dashboard.view-enter-left > .kpi-grid,
+.dashboard.view-enter-left > .charts-grid,
+.dashboard.view-enter-right > .kpi-grid,
+.dashboard.view-enter-right > .charts-grid {
+  animation: viewEnterLeft .42s cubic-bezier(.22,.75,.25,1) both;
+}
+
+.dashboard.view-enter-right > .kpi-grid,
+.dashboard.view-enter-right > .charts-grid {
+  animation-name: viewEnterRight;
+}
+
+@keyframes viewEnterLeft {
+  from { opacity: 0; transform: translateX(-52px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes viewEnterRight {
+  from { opacity: 0; transform: translateX(52px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.dashboard[data-view="population"] .kpi-grid,
+.dashboard[data-view="age"] .kpi-grid,
+.dashboard[data-view="status"] .kpi-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dashboard[data-view="status"] .kpi-grid {
+  grid-template-columns: 1fr;
+}
+
+.dashboard[data-view="population"] .chart-wide,
+.dashboard[data-view="age"] .chart-age,
+.dashboard[data-view="status"] .chart-status {
+  width: 100%;
+  min-height: 560px;
+}
+
+.dashboard[data-view="population"] .bar-chart,
+.dashboard[data-view="status"] .status-list {
+  height: 460px;
+}
+
+.dashboard[data-view="population"] .bar-chart {
+  gap: clamp(24px, 5vw, 90px);
+  padding: 34px 6% 48px;
+}
+
+.dashboard[data-view="population"] .bar {
+  width: min(130px, 75%);
+}
 .dashboard[data-view="population"] .kpi-grid,
 .dashboard[data-view="age"] .kpi-grid,
 .dashboard[data-view="status"] .kpi-grid {
